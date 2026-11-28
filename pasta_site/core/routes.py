@@ -1,20 +1,56 @@
 from . import core_bp
-from flask import render_template
+from flask import render_template,request
 from ..utils import ler_csv, dicionario_img
 from flask_login import current_user
 from ..models import Usuario
 
 @core_bp.route('/')
 def homepage_cachorro():
-#função pra ler csv passando o arquivo como parâmetro
+
+ #filtro
+    raca_form = request.args.get("raça")
+    sexo_form = request.args.get("sexo")
+    idade_form = request.args.get("idade")
+    nome_form = request.args.get("nome")
+
     dados_animais = ler_csv("data/pets.csv")
     dados_animais = [animal for animal in dados_animais if animal["tipo"] == "cachorro" and animal["ativo"] == '1']
+     # Percorre a lista de animais e verifica o tipo  de cada um, adicionando à nova lista apenas os cachorros.
+   
+
+    # Flow: A lista de animais é refinada a cada filtro válido,retirando DESSA LISTA os animais que não atendem ao critério atual.
+    if raca_form:
+            #retorna um bool, se der True executa o código abaixo
+        dados_animais = [animal for animal in dados_animais
+                        if animal["tipo"] == "cachorro"
+                        and animal["ativo"] == '1'
+                        and animal["raca"] == raca_form]
+    
+    if sexo_form:
+            dados_animais = [animal for animal in dados_animais
+                            if animal["tipo"] == "cachorro"
+                            and animal["ativo"] == '1'
+                            and animal["sexo"] == sexo_form]
+    
+    if idade_form:
+            dados_animais = [animal for animal in dados_animais
+                            if animal["tipo"] == "cachorro"
+                            and animal["ativo"] == '1'
+                            and animal["idade"] == idade_form]     
+    
+    if nome_form:
+            dados_animais = [animal for animal in dados_animais
+                            if animal["tipo"] == "cachorro"
+                            and animal["ativo"] == '1'
+                            if nome_form.lower() in animal["nome"].lower()]
+                            #Esse in vê se tem alguma parte da string no nome do animal
+                            # EX: rex ele acharia se digitar r ou re ou rex 
+
+
     pet_imagens = dicionario_img(dados_animais)
-    # Percorre a lista de animais e verifica o tipo
-    # de cada um, adicionando à nova lista apenas os cachorros.
-    
-    
-     
+    #imagens vão ser geradas após o filtro, pra n mandar imagem a mais         
+   
+
     return render_template('core/homepage_cachorro.html',dados_animais = dados_animais, pet_imagens = pet_imagens) 
     #Agora so adicionar o for no html 
 
