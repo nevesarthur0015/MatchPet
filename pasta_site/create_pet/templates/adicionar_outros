@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Outros Animais</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="body_criar_conta">
+    <div class="criar_conta_1">
+
+        <form class="form_adicionar" method="POST" enctype="multipart/form-data">
+            <!-- Esse 'form.csrf_token' serve para proteger o site contra ataques de falsificação de formulário -->
+            {{ form.csrf_token }}
+            {{ form.tipo }}
+            <!-- O form tipo adicionou o campo oculto no form mandando o tipo do animal [gato/cachorro/outros] -->
+            
+            <h2 style="font-size: 1.5rem;">Página de adicionar outros animais</h2>
+            
+            <div class="criar_conta_div_form">
+                {{ form.nome.label(class='label_criar_conta') }}
+                {{ form.nome(class='input_criar_conta') }}
+            </div>
+            
+            <div class="criar_conta_div_form">
+                {{ form.idade.label(class='label_criar_conta') }}
+                {{ form.idade(class='input_criar_conta') }}
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.sexo.label(class='label_criar_conta') }}
+                <select name="{{ form.sexo.name }}" id="{{ form.sexo.id }}" class="input_criar_conta" required>
+                    <option value="" disabled selected>Selecione o sexo</option>
+                    <option value="Macho">Macho</option>
+                    <option value="Fêmea">Fêmea</option>
+                </select>
+            </div>
+
+            <div class="criar_conta_div_form">
+                <label for="{{ form.raca.id }}" class="label_criar_conta">Espécie / Categoria</label>
+                <select name="{{ form.raca.name }}" id="{{ form.raca.id }}" class="input_criar_conta" required>
+                    <option value="" disabled selected>Selecione a categoria</option>
+                    <option value="Aves">Aves</option>
+                    <option value="Roedores">Roedores</option>
+                    <option value="Coelhos">Coelhos</option>
+                </select>
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.foto_principal.label(class='label_criar_conta') }}
+                {{ form.foto_principal(class='input_criar_conta') }}
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.fotos_extras.label(class='label_criar_conta') }}
+                {{ form.fotos_extras(multiple=True, class='input_criar_conta') }}
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.mensagem.label(class='label_criar_conta') }}
+                {{ form.mensagem(class='input_criar_conta') }}
+            </div>
+
+            {{ form.botao_confirmacao(class='botao_login') }}
+        </form>
+
+        <a style="margin-top:5vh;" class='criar_conta' href="{{ url_for('core.homepage_outros') }}">Voltar para a homepage</a>
+
+    </div>
+
+    <div class="criar_conta_2">
+        <img src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
+    </div>
+
+</body>
+</html>

@@ -1,19 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
-
         {% block titulo %}
         Cachorro
         {% endblock %}
-
     </title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
 </head>
 
 <body style="width:100%; display: flex; flex-direction: column; align-items: center;">
@@ -22,141 +18,109 @@
     {% block body %}
 
     {% with mensagens = get_flashed_messages(with_categories=true) %}
-    {% for categoria, mensagem in mensagens %}
-        <p class="{{ categoria }}">{{ mensagem }}</p>
-    {% endfor %}
-{% endwith %}
-<!-- Recupera as mensagens flash do Flask,
-     percorre cada uma e as exibe no HTML com sua categoria-->
-
+        {% for categoria, mensagem in mensagens %}
+            <p class="{{ categoria }}">{{ mensagem }}</p>
+        {% endfor %}
+    {% endwith %}
+    <!-- Recupera as mensagens flash do Flask,
+         percorre cada uma e as exibe no HTML com sua categoria-->
 
     <div class="titulo_main">
         <h1>
-            {% block titulo_h1%}
+            {% block titulo_h1 %}
                 Cachorros para adoção
             {% endblock %}
         </h1>
     </div>
+
+    <div class="filtro_container">
+        <form class="form_filtro" method="GET" action="">
+            
+            <div class="filtro_grupo">
+                <label for="filtro_nome">Nome:</label>
+                <input type="text" name="nome" id="filtro_nome" placeholder="Digite o nome do pet..." value="{{ request.args.get('nome', '') }}">
+            </div>
+
+            <div class="filtro_grupo">
+                <label for="filtro_raca">Raça:</label>
+                <select name="raca" id="filtro_raca">
+                    <option value="">Todas as raças</option>
+                    <option value="SRD">SRD (Vira-lata)</option>
+                    <option value="Labrador">Labrador</option>
+                    <option value="Golden Retriever">Golden Retriever</option>
+                    <option value="Poodle">Poodle</option>
+                    <option value="Shih Tzu">Shih Tzu</option>
+                    <option value="Pinscher">Pinscher</option>
+                    <option value="Pastor Alemão">Pastor Alemão</option>
+                    <option value="Bulldog">Bulldog</option>
+                    <option value="Pitbull">Pitbull</option>
+                    <option value="Beagle">Beagle</option>
+                    <option value="Yorkshire">Yorkshire</option>
+                    <option value="Dachshund">Dachshund (Salsicha)</option>
+                    <option value="Husky Siberiano">Husky Siberiano</option>
+                    <option value="Outra">Outra</option>
+                </select>
+            </div>
+
+            <div class="filtro_grupo">
+                <label for="filtro_idade">Idade:</label>
+                <select name="idade" id="filtro_idade">
+                    <option value="">Todas as idades</option>
+                    <option value="filhote">Filhote (até 1 ano)</option>
+                    <option value="adulto">Adulto (1 a 7 anos)</option>
+                    <option value="idoso">Idoso (mais de 7 anos)</option>
+                </select>
+            </div>
+
+            <div class="filtro_grupo">
+                <label for="filtro_sexo">Sexo:</label>
+                <select name="sexo" id="filtro_sexo">
+                    <option value="">Todos</option>
+                    <option value="Macho">Macho</option>
+                    <option value="Fêmea">Fêmea</option>
+                </select>
+            </div>
+
+            <div class="filtro_botoes">
+                <button type="submit" class="btn_filtrar">Filtrar</button>
+                <a href="{{ request.path }}" class="btn_limpar">Limpar</a>
+            </div>
+
+        </form>
+    </div>
+
     <section class="section_animal">
-        <h2>Filhotes (até 1 ano)</h2>
+        <h2>Disponíveis para adoção</h2>
         <div class="div_cachorro_filhote">
             
-            {% for animal in dados_animais if animal["idade"] | int <= 1 %}
-
-                <div class="animal">
-
-                   {% for pet in pet_imagens %}
-                        {% if animal['id_pet'] == pet.id%}
-                            <img src="{{ url_for('static', filename= pet.foto_principal) }}">
-                        {% endif %}
-
-                    {% endfor %}
-
-
-                    <table border="1rem">
-                        <tr>
-                            <td class="detalhes_animal" colspan="2"><a href="{{url_for('core.detalhes', id_pet = animal['id_pet'])}}">Clique para saber mais</a></td>
-                        </tr>
-                        <tr>
-                            <td scope="row">Nome:</td>
-                            <td>
-                                {{ animal['nome']}}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td scope="row">Raça:</td>
-                            <td>
-                                {{ animal['raca']}}
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-
-            {% endfor %}
-
-        </div>
-    </section>
-
-
-    <section style="margin-top:10vh;" class="section_animal">
-        <h2>Adultos (de 1 até 7 anos)</h2>
-
-        <div class="div_cachorro_filhote">
-
-            {% for animal in dados_animais if animal["idade"] | int < 7 and animal["idade"] | int > 1%}
-
+            {% for animal in dados_animais %}
                 <div class="animal">
                     {% for pet in pet_imagens %}
-                        {% if animal['id_pet'] == pet.id%}
-                            <img src="{{ url_for('static', filename= pet.foto_principal) }}">
+                        {% if animal['id_pet'] == pet.id %}
+                            <img src="{{ url_for('static', filename=pet.foto_principal) }}">
                         {% endif %}
-
                     {% endfor %}
 
-                    <table border="1rem">
+                    <table class="tabela_animal">
                         <tr>
-                            <td class="detalhes_animal" colspan="2"><a href="{{url_for('core.detalhes', id_pet = animal['id_pet'])}}">Clique para saber mais</a></td>
+                            <td><strong>Nome:</strong></td>
+                            <td>{{ animal['nome'] }}</td>
                         </tr>
                         <tr>
-                            <td scope="row">Nome:</td>
-                            <td>
-                                {{ animal['nome']}}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td scope="row">Raça:</td>
-                            <td>
-                                {{ animal['raca']}}
-                            </td>
+                            <td><strong>Raça:</strong></td>
+                            <td>{{ animal['raca'] }}</td>
                         </tr>
                     </table>
-                </div>
 
+                    <a class="btn_saber_mais" href="{{ url_for('core.detalhes', id_pet=animal['id_pet']) }}">
+                        Ver detalhes
+                    </a>
+                </div>
             {% endfor %}
 
         </div>
     </section>
 
-
-
-<section style="margin-top:10vh;" class="section_animal">
-        <h2>Idosos (mais de 7 anos)</h2>
-        <div class="div_cachorro_filhote">
-
-            {% for animal in dados_animais if animal["idade"] | int >= 7 %}
-            
-              <div class="animal">
-
-                    {% for pet in pet_imagens %}
-                        {% if animal['id_pet'] == pet.id%}
-                            <img src="{{ url_for('static', filename= pet.foto_principal) }}">
-                        {% endif %}
-                        
-                    {% endfor %}
-
-                    <table border="1rem">
-                        <tr>
-                            <td class="detalhes_animal" colspan="2"><a href="{{url_for('core.detalhes', id_pet = animal['id_pet'])}}">Clique para saber mais</a></td>
-                        </tr>
-                        <tr>
-                            <td scope="row">Nome:</td>
-                            <td>
-                                {{ animal['nome']}}
-                            </td>
-                        </tr>
-                        <tr>
-                            <td scope="row">Raça:</td>
-                            <td>
-                                {{ animal['raca']}}
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-
-            {% endfor %}
-
-        </div>
-    </section>
     {% endblock %}
 </body>
 </html>
