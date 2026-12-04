@@ -348,6 +348,59 @@ a {
   color: white;
 }
 
+/* Dentro de @media (max-width: 900px) */
+@media (max-width: 900px) {
+  .navbar_main {
+    justify-content: center;
+    padding: 0.8rem 3%;
+  }
+
+  .navbar_logo {
+    height: 60px;
+  }
+
+  .navbar_logo img {
+    height: 65px;
+    transform: scale(1.4);
+    transform-origin: center center;
+  }
+
+  .navbar_categorias,
+  .navbar_usuario {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar_main {
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .navbar_logo {
+    display: none;
+  }
+
+  .navbar_categorias {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .navbar_categorias li a {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .navbar_usuario {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
 /* Listagem e Cards de Animais */
 .section_animal {
   width: 90%;
