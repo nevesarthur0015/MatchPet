@@ -712,3 +712,146 @@ dialog::backdrop {
   background-color: black;
   color: antiquewhite;
 }
+
+/* Classes da página de Perfil */
+.perfil_container {
+  width: 90%;
+  background-color: antiquewhite;
+  border-radius: 1rem;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-sizing: border-box;
+}
+
+.perfil_info {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.perfil_dado {
+  flex: 1;
+  min-width: 220px;
+  background-color: aliceblue;
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  border: 0.1rem solid black;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.perfil_label {
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: black;
+}
+
+.perfil_valor {
+  font-size: 0.85rem;
+  color: #222222;
+  word-break: break-all;
+}
+
+.btn_voltar_home {
+  padding: 0.7rem 1.2rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+  font-weight: bold;
+  background-color: black;
+  color: antiquewhite;
+  border: 0.1rem solid black;
+  border-radius: 0.6rem;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.btn_voltar_home:hover {
+  background-color: aliceblue;
+  color: black;
+}
+
+.sem_animais_msg {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #333333;
+  margin-top: 2rem;
+}
+
+/* Botões de ação dentro dos cards do perfil */
+.card_acoes {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+
+.card_acoes .btn_saber_mais {
+  margin-top: 0;
+  border: none;
+  cursor: pointer;
+}
+
+.btn_editar {
+  background-color: aliceblue;
+}
+
+.btn_inativar {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.btn_inativar:hover {
+  background-color: #b91c1c;
+  color: white;
+}
+
+/* Modal de confirmação de inativação */
+.modal_confirmacao {
+  background-color: antiquewhite;
+  border: 0.1rem solid black;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.modal_confirmacao h3 {
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+  color: black;
+}
+
+.modal_botoes {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.btn_inativar_confirmar {
+  padding: 0.45rem 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 0.5rem;
+  border: 0.1rem solid #991b1b;
+  background-color: #b91c1c;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn_inativar_confirmar:hover {
+  background-color: #7f1d1d;
+}
