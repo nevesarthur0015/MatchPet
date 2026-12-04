@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+    <title>Login - MatchPet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body style="width:100%; height:100vh; background-color: azure; display:flex; flex-direction:column; justify-content: center; align-items: center;">
-<div class="flash_login">
-{% with messages = get_flashed_messages(with_categories=true) %}
+<body class="body_login">
+
+    <div class="flash_login">
+        {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
                     <p class="{{ category }}">
@@ -17,41 +18,33 @@
                 {% endfor %}
             {% endif %}
         {% endwith %}   
-</div>
+    </div>
     
-     <img style="height:50%; width:40%" src="{{url_for('static', filename='imagens/01-logo.png')}}" alt="Logo MatchPet">
-<form class="form_login" style="width:50%; height:50vh; background-color:antiquewhite; border-radius: 30px; display:flex; flex-direction:column; justify-content:space-around; align-items: center;" method="POST">
-    <!--Esse 'form.csrf_token' serve para proteger o site contra ataques de falsificação de formulário-->
-    {{form.csrf_token}}
-    <h2 class="titulo-login">Página de Login</h2>
+    <img class="logo_login" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
+
+    <form class="form_login_container" method="POST">
+        <!-- Esse 'form.csrf_token' serve para proteger o site contra ataques de falsificação de formulário -->
+        {{ form.csrf_token }}
+        <h2 class="titulo-login">Página de Login</h2>
+        
         <div class="form-login">
-    {{form.email.label(class="label_login")}}
-    {{form.email(class="input_login")}}
+            {{ form.email.label(class="label_login") }}
+            {{ form.email(class="input_login") }}
         </div>
     
         <div class="form-login">
-    {{form.senha.label(class="label_login")}}
-    {{form.senha(class="input_login")}}
+            {{ form.senha.label(class="label_login") }}
+            {{ form.senha(class="input_login") }}
         </div>
-    
 
-        {{form.botao_confirmacao(class='botao_login')}}
-
-
+        {{ form.botao_confirmacao(class='botao_login') }}
     </form>
 
-
-<div class="nao_login">
-<a class="criar_conta" href="{{url_for('auth.criarconta')}}">Criar conta</a>
-<a class="criar_conta" style="margin-top: 1rem;" href="{{url_for('core.sobre')}}">Sobre nós</a>
-<a class="criar_conta" href="{{url_for('core.homepage_cachorro')}}">Entrar como visitante</a>
-</div>
-
-
+    <div class="nao_login">
+        <a class="criar_conta" href="{{ url_for('auth.criarconta') }}">Criar conta</a>
+        <a class="criar_conta" href="{{ url_for('core.sobre') }}">Sobre nós</a>
+        <a class="criar_conta" href="{{ url_for('core.homepage_cachorro') }}">Entrar como visitante</a>
+    </div>
 
 </body>
 </html>
-
-
-
-
