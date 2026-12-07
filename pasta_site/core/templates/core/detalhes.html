@@ -62,34 +62,33 @@
 
 
 {% if not current_user.is_authenticated %}
-<button class="email" onclick="document.getElementById('login_popup').showModal()">Enviar e-mail para doador</button>
-
-    <dialog id="login_popup">
-        <h2>Para enviar mensagens, é necessário <a href="{{ url_for('auth.telalogin')}}">realizar login</a>.</h2>
-
-        <button onclick="document.getElementById('login_popup').close()">Fechar</button>
-
-    </dialog>
-
-    {% else %}
-    <form action="{{ url_for('send_email.disparar_email') }}" method="POST">
-    <input type="hidden" name="id_pet" value="{{dados_animal[0]['id_pet'] }}">
-    <!--acessa os dados do animal encontrado e dentro da lista puxa o id do pet,
-        depois manda através de um campo invisível -->
-    
-    <button class="email" type="submit">
-        Enviar e-mail para doador
+    <button type="button" class="email" onclick="document.getElementById('login_popup').showModal()">
+         Enviar e-mail para doador
     </button>
-</form>
-{% endif%}
 
+    <dialog id="login_popup" class="modal_confirmacao">
+        <h3>Para enviar mensagens, é necessário <a href="{{ url_for('auth.telalogin') }}">realizar login</a>.</h3>
+        <div class="modal_botoes">
+            <button type="button" class="btn_limpar" onclick="document.getElementById('login_popup').close()">
+                Fechar
+            </button>
+        </div>
+    </dialog>
+{% else %}
+    <form action="{{ url_for('send_email.disparar_email') }}" method="POST" style="display: flex; justify-content: center; width: 100%;">
+        <input type="hidden" name="id_pet" value="{{ dados_animal[0]['id_pet'] }}">
+        <button class="email" type="submit">
+            Enviar e-mail para doador
+        </button>
+    </form>
+{% endif %}
 
-    <div class="pag_animal2">
-        <h2>Mensagem do doador</h2>
-        <p>
-            {{ dados_animal[0]['mensagem'] }}
-        </p>
-    </div>
+<div class="pag_animal2">
+    <h2>Mensagem do doador</h2>
+    <p>
+        {{ dados_animal[0]['mensagem'] }}
+    </p>
+</div>
 
 <section class="pag_animal3">
     <h2>Fotos extras</h2>
