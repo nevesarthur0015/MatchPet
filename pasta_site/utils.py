@@ -7,17 +7,24 @@ from wtforms.validators import ValidationError
 from .models import Usuario
 
 # Onde ficarão funções auxiliares que poderão ser reutilizadas futuramente.
-def validate_email(email):
-        usuario = Usuario.query.filter_by(email=email.data).first()
-        if usuario:
-            raise ValidationError("E-mail já cadastrado, faça login para continuar")
-
 def ler_csv (csv_file:str):
     try:
-        with open(csv_file,"r",newline="",encoding="utf-8") as arquivo:       
-            leitor= csv.DictReader(arquivo)
-            animais = list(leitor)
+        with open(csv_file,"r",newline="",encoding="utf-8") as arquivo:  
+            animais = []     
+            linhas = arquivo.read().splitlines()
             
+            if not linhas:
+                return []
+            
+            cabecalho = linhas[0].split(',')
+               
+            for i in range(1, len(linhas)):
+                animal = {}
+                valores = linhas[i].split(',')
+                for j, item in enumerate(cabecalho):
+                    animal[item] = valores[j]
+                animais.append(animal)
+                   
         return animais
     except FileNotFoundError:
         return []
@@ -73,3 +80,9 @@ def upload_img(pet_id):
         foto.save(path)
         
     return pasta_base
+
+def registrar_log(mensagem):
+    from datetime import datetime
+    with open('data/logs.txt', 'a', encoding='utf-8') as f:
+        horario = datetime.now().strftime('%d/%m/%Y %H:%M:%S')
+        f.write(f'[{horario}] {mensagem}\n')

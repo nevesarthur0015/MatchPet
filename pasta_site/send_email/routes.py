@@ -1,7 +1,7 @@
 from . import send_email_bp
-from flask import request, redirect, flash, url_for
+from flask import request, redirect, flash, url_for, session
 from flask_login import login_required, current_user
-from ..utils import ler_csv
+from ..utils import ler_csv, registrar_log
 from ..models import Usuario
 from .email_service import mandar_email
 
@@ -43,6 +43,7 @@ def disparar_email():
                 flash(f"Não foi possível enviar o e-mail{erro}", "danger")
             else:
                 flash("E-mail enviado com sucesso!", "success")
+                registrar_log(f"Email enviado: usuário={session['usuario_nome']} --> email={email_doador}")
             return redirect(url_for("core.homepage_cachorro"))    
     else:
         flash("Animal não encontrado", "danger")

@@ -1,0 +1,3 @@
+[07/12/2026 17:40:08] Cadastro realizado: usuário=ubebe007
+[07/12/2026 17:40:36] Doação adicionada: usuário=ubebe007 | pet=testelog
+[07/12/2026 17:41:05] Edição realizada: usuário=ubebe007 | Pet=8f7aa1e1-99f7-4299-a255-8bd95b6cdfc0

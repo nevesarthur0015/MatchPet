@@ -1,10 +1,10 @@
 from . import user_account_bp
 from .services import salvar_alteracao
 from flask_login import current_user, login_required
-from ..utils import ler_csv, dicionario_img, upload_img
+from ..utils import ler_csv, dicionario_img, upload_img, registrar_log
 from .services import deletar_arquivos
 from ..forms import FormAnimal
-from flask import render_template, redirect, url_for, request
+from flask import render_template, redirect, url_for, flash, session
 
 #A rota funciona tanto passando o usuário na URL como sem passar
 @user_account_bp.route('/perfil')
@@ -46,6 +46,8 @@ def editar(id_pet):
             return "Animal não encontrado!"
         
         salvar_alteracao(pets)
+        flash('Alteração realizada com sucesso!')
+        registrar_log(f"Edição realizada: usuário={session['usuario_nome']} | Pet={pet['id_pet']}")
         return redirect(url_for('user_account.perfil'))
     
     return render_template("editar.html", pet=pet, form=form_animal)
@@ -61,5 +63,7 @@ def inativar(id_pet):
     
     pet[0]['ativo'] = 0
     salvar_alteracao(pets)
+    flash('Inativação realizada com sucesso!')
+    registrar_log(f"Inativação realizada: usuário={session['usuario_nome']} | Pet={pet['id_pet']}")
     return redirect(url_for('user_account.perfil'))
     

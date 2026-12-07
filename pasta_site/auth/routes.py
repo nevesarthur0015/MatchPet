@@ -1,9 +1,10 @@
 from . import auth_bp
 from ..models import Usuario
 from .forms import FormCriarConta, FormLogin
-from flask import redirect, url_for, render_template, flash
-from flask_login import login_user, login_required, logout_user
+from flask import redirect, url_for, render_template, flash, session
+from flask_login import login_required
 from ..extensions import bcrypt, database
+from ..utils import registrar_log
 
 
 
@@ -27,8 +28,14 @@ def telalogin():
             
         #Esse "if usuario" é se tiver achado e esse outro que tem bcrypt compara a senha do usuario "usuario.senha" 
         # com o senha digitada "formlogin.senha.data"
-        if usuario and bcrypt.check_password_hash(usuario.senha,formlogin.senha.data):  # inicia a sessao com login_user(usuario)
-            login_user(usuario)
+        if usuario and bcrypt.check_password_hash(usuario.senha,formlogin.senha.data):  # inicia a sessao com session
+            session.clear()
+            session['usuario_id'] = usuario.id
+            session['usuario_nome'] = usuario.username
+            session.permanent = True
+            flash('Login realizado com sucesso.', 'sucesso')
+            
+            registrar_log(f"Login realizado: usuário={session['usuario_nome']}")
             return redirect (url_for('core.homepage_cachorro', id_usuario= usuario.id, usuario=usuario))
         
     return render_template('login.html', form = formlogin)
@@ -53,15 +60,18 @@ def criarconta():
             #Esse add e o commit salva a variavel usuario em um banco de dados
             database.session.add(usuario)
             database.session.commit()
-            #O login user faz o login quando cria a conta, sem precisar fazer o login logo em seguida
-            login_user(usuario, remember=True)
+            
+            session['usuario_id'] = usuario.id
+            session['usuario_nome'] = usuario.username
+            session.permanent = True
             #Esse return redirect redireciona a página para a função 'perfil', com a variavel 'usuario' de tal 
             #função recebendo o dado username da classe Usuario
+            registrar_log(f"Cadastro realizado: usuário={session['usuario_nome']}")
             return redirect(url_for('core.homepage_cachorro'))
     return render_template('criarconta.html', form = formcriarconta)
 
 @auth_bp.route('/logout')
 @login_required
 def logout():
-    logout_user()
+    session.clear()
     return redirect(url_for('auth.telalogin'))
