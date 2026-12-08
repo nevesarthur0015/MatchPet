@@ -18,3 +18,5 @@
 [08/12/2026 16:59:27] Doação adicionada: usuário=teste_perfil | pet=Tarcísio Almeida
 [08/12/2026 17:00:02] Login realizado: usuário=mds
 [08/12/2026 17:26:39] Doação adicionada: usuário=mds | pet=Aizen Sousuke
+[08/12/2026 20:31:41] Cadastro realizado: usuário=Arthur
+[08/12/2026 20:32:36] Login realizado: usuário=Arthur

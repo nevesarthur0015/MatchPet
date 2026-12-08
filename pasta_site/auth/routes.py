@@ -53,13 +53,13 @@ def criarconta():
         if formcriarconta.validate_on_submit():
             logout_user()
             session.clear()
+            # Essa variavel senha recebe um hash seguro. Garante que a senha não fique exposta
+            senha = bcrypt.generate_password_hash(formcriarconta.senha.data)
             usuario = Usuario(username=formcriarconta.username.data , email=formcriarconta.email.data , senha=senha )
             session['usuario_id'] = usuario.id
             session['usuario_nome'] = usuario.username
             session['usuario_email'] = usuario.email
             session.permanent = False
-            # Essa variavel senha recebe um hash seguro. Garante que a senha não fique exposta
-            senha = bcrypt.generate_password_hash(formcriarconta.senha.data)
             # Se cumprir as exigências, cria uma variável usuário que armazena o objeto 'Usuario' que recebe username, 
             # email e senha de acordo com o formulário "formcriarconta"
             #Esse add e o commit salva a variavel usuario em um banco de dados
