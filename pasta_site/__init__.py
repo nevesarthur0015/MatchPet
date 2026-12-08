@@ -30,12 +30,6 @@ def create_app():
     bcrypt.init_app(app)
     login_manager.init_app(app)
 
-    #Esse login_manager.login_view indica para qual página o usuário deve ser direcionado caso tente acessar um página protegida sem estar logado, isto é, o que tem @login_required. Nesse caso, será direcionado para a rota com a função "homepage"
-    login_manager.login_view = 'auth.telalogin'
-
-    #Mensagem que aparece quando tenta acessar uma página que tem @login_required quando não está logado
-    login_manager.login_message = 'Faça login para acessar esta página'
-
     # Importa e registra todos os blueprints
     from pasta_site.core import core_bp
     from pasta_site.auth import auth_bp

@@ -1,16 +1,18 @@
 from . import send_email_bp
 from flask import request, redirect, flash, url_for, session
-from flask_login import login_required, current_user
 from ..utils import ler_csv, registrar_log
 from ..models import Usuario
 from .email_service import mandar_email
 
 
 @send_email_bp.route("/disparar_email", methods=["POST"])
-@login_required
 def disparar_email():
     # Lógica para disparar o email
 
+    if not session.get('usuario_id'):
+        flash("Por favor, faça login para enviar emails.", 'erro')
+        return redirect(url_for("core.homepage_cachorro"))
+    
     id_pet = request.form.get("id_pet")
     #puxa o id pet do campo hidden do form do botão
     if not id_pet:
@@ -31,7 +33,7 @@ def disparar_email():
             email_doador = doador.email
         #se achar o animal, puxa o ID e o email do doador do pet no banco de dados  
           
-            email_interessado = current_user.email
+            email_interessado = session['usuario_email']
         #email interessado = email do usuário logado
             nome_animal = animal["nome"] 
 

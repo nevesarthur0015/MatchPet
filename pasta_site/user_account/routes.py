@@ -1,6 +1,5 @@
 from . import user_account_bp
 from .services import salvar_alteracao
-from flask_login import current_user, login_required
 from ..utils import ler_csv, dicionario_img, upload_img, registrar_log
 from .services import deletar_arquivos
 from ..forms import FormAnimal
@@ -9,19 +8,26 @@ from flask import render_template, redirect, url_for, flash, session
 #A rota funciona tanto passando o usuário na URL como sem passar
 @user_account_bp.route('/perfil')
 @user_account_bp.route('/perfil/<usuario>')
-@login_required
 def perfil(usuario = None):
-    usuario = current_user # O usuário será sempre aquele autenticado na requisição atual.
+    
+    if not session.get('usuario_id'):
+        flash("Por favor, faça login para acessar seu perfil.", 'erro')
+        return redirect(url_for("core.homepage_cachorro"))
+    
+    usuario = session['usuario_nome'] # O usuário será sempre aquele autenticado na requisição atual.
     pets_doados = ler_csv("data/pets.csv")
-    pets_doados = [animal for animal in pets_doados if animal['user_id'] == str(usuario.id) and animal['ativo'] == '1'] # Não reconhece se o id for INT!!
+    pets_doados = [animal for animal in pets_doados if animal['user_id'] == str(session['usuario_id']) and animal['ativo'] == '1'] # Não reconhece se o id for INT!!
     
     pet_imagens = dicionario_img(pets_doados)
 
-    return  render_template("perfil.html", usuario=usuario, pets_doados=pets_doados, pet_imagens=pet_imagens)
+    return  render_template("perfil.html", username=usuario, user_email = session['usuario_email'], pets_doados=pets_doados, pet_imagens=pet_imagens)
 
 @user_account_bp.route('/editar/<id_pet>', methods=["GET", "POST"])
-@login_required
 def editar(id_pet):
+    if not session.get('usuario_id'):
+            flash("Login necessário.", 'erro')
+            return redirect(url_for("core.homepage_cachorro"))
+        
     pets = ler_csv("data/pets.csv")
     pet = next((pet for pet in pets if pet['id_pet'] == id_pet), None)
     if pet == None:
@@ -54,8 +60,12 @@ def editar(id_pet):
 
 
 @user_account_bp.route('/inativar/<id_pet>', methods=['GET', 'POST'])
-@login_required
 def inativar(id_pet):
+    
+    if not session.get('usuario_id'):
+            flash("Login necessário.", 'erro')
+            return redirect(url_for("core.homepage_cachorro"))
+        
     pets = ler_csv("data/pets.csv")
     pet = [pet for pet in pets if pet['id_pet'] == id_pet]
     if pet == []:
@@ -64,6 +74,6 @@ def inativar(id_pet):
     pet[0]['ativo'] = 0
     salvar_alteracao(pets)
     flash('Inativação realizada com sucesso!')
-    registrar_log(f"Inativação realizada: usuário={session['usuario_nome']} | Pet={pet['id_pet']}")
+    registrar_log(f"Inativação realizada: usuário={session['usuario_nome']} | Pet={pet[0]['id_pet']}")
     return redirect(url_for('user_account.perfil'))
     

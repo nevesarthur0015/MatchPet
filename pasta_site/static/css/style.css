@@ -1252,6 +1252,25 @@ dialog::backdrop {
   color: #222222;
 }
 
+footer {
+  background: #16161d;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-size: 16px;
+  font-weight: 700;
+  color: antiquewhite;
+}
+
+.footer-text {
+  font-size: 12px;
+  color: #8884a0;
+}
+
 /* =========================================
    RESPONSIVIDADE (TABLET E MOBILE)
    ========================================= */

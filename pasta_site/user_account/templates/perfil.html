@@ -1,23 +1,10 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <title>Perfil - {{ usuario.username }}</title>
-</head>
+{% extends "base.html" %}
+{% block title %} Perfil - {{ username }} {% endblock %}
 
-<body style="width:100%; display: flex; flex-direction: column; align-items: center;">
-    {% include 'navbar/navbar.html' %}
-
-    {% with mensagens = get_flashed_messages(with_categories=true) %}
-        {% for categoria, mensagem in mensagens %}
-            <p class="{{ categoria }}">{{ mensagem }}</p>
-        {% endfor %}
-    {% endwith %}
-
+{% block conteudo %}
+<div style="width:100%; display: flex; flex-direction: column; align-items: center;">
     <div class="titulo_main">
-        <h1>Olá, {{ usuario.username }}!</h1>
+        <h1>Olá, {{ username }}!</h1>
     </div>
 
     <!-- Barra superior com dados do usuário e botão de voltar (somente front-end) -->
@@ -25,11 +12,11 @@
         <div class="perfil_info">
             <div class="perfil_dado">
                 <span class="perfil_label">Usuário:</span>
-                <span class="perfil_valor">{{ usuario.username }}</span>
+                <span class="perfil_valor">{{ username }}</span>
             </div>
             <div class="perfil_dado">
                 <span class="perfil_label">E-mail:</span>
-                <span class="perfil_valor">{{ usuario.email }}</span>
+                <span class="perfil_valor">{{ user_email }}</span>
             </div>
             <a href="#" class="btn_voltar_home">Voltar para a homepage</a>
         </div>
@@ -95,5 +82,5 @@
         </div>
     </section>
 
-</body>
-</html>
+</div>
+{% endblock %}

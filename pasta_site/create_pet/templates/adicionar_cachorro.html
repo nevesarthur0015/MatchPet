@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adicionar Cachorro - MatchPet</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body class="body_criar_conta">
+{% extends "base.html" %}
+{% block title %} Adicionar Cachorro - MatchPet {% endblock %}
+
+{% block conteudo %}
+<div class="body_criar_conta">
     <div class="criar_conta_1">
 
         <form class="form_adicionar" method="POST" enctype="multipart/form-data">
@@ -35,7 +31,6 @@
                     <option value="Fêmea">Fêmea</option>
                 </select>
             </div>
-
             <div class="criar_conta_div_form">
                 {{ form.raca.label(class='label_criar_conta') }}
                 <select name="{{ form.raca.name }}" id="{{ form.raca.id }}" class="input_criar_conta" required>
@@ -85,5 +80,5 @@
         <img class="logo_cadastro" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
     </div>
 
-</body>
-</html>
+</div>
+{% endblock %}

@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selecionar Categoria - MatchPet</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body class="body_categoria">
+{% extends "base.html" %}
+
+{% block title %} Selecionar Categoria - MatchPet {% endblock %}
+
+{% block conteudo %}
+<div class="body_categoria">
 
     <img class="logo_login" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
 
@@ -22,5 +19,5 @@
 
     <a class="criar_conta" href="{{ url_for('core.homepage_cachorro') }}">Voltar para a homepage</a>
 
-</body>
-</html>
+</div>
+{% endblock %}

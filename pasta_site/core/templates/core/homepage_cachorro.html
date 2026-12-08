@@ -1,30 +1,10 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>
-        {% block titulo %}
-        Cachorro
-        {% endblock %}
-    </title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+{% block title %} Cachorros {% endblock %}
 
-<body style="width:100%; display: flex; flex-direction: column; align-items: center;">
-    {% include 'navbar/navbar.html' %}
+{% block conteudo %}
 
-    {% block body %}
-
-    {% with mensagens = get_flashed_messages(with_categories=true) %}
-        {% for categoria, mensagem in mensagens %}
-            <p class="{{ categoria }}">{{ mensagem }}</p>
-        {% endfor %}
-    {% endwith %}
-    <!-- Recupera as mensagens flash do Flask,
-         percorre cada uma e as exibe no HTML com sua categoria-->
-
+<div style="width:100%; display: flex; flex-direction: column; align-items: center;">
     <div class="titulo_main">
         <h1>
             {% block titulo_h1 %}
@@ -121,6 +101,5 @@
         </div>
     </section>
 
-    {% endblock %}
-</body>
-</html>
+</div>
+{% endblock %}

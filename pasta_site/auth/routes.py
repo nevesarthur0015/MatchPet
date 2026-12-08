@@ -2,7 +2,7 @@ from . import auth_bp
 from ..models import Usuario
 from .forms import FormCriarConta, FormLogin
 from flask import redirect, url_for, render_template, flash, session
-from flask_login import login_required
+from flask_login import login_required, logout_user
 from ..extensions import bcrypt, database
 from ..utils import registrar_log
 
@@ -29,10 +29,9 @@ def telalogin():
         #Esse "if usuario" é se tiver achado e esse outro que tem bcrypt compara a senha do usuario "usuario.senha" 
         # com o senha digitada "formlogin.senha.data"
         if usuario and bcrypt.check_password_hash(usuario.senha,formlogin.senha.data):  # inicia a sessao com session
-            session.clear()
             session['usuario_id'] = usuario.id
             session['usuario_nome'] = usuario.username
-            session.permanent = True
+            session['usuario_email'] = usuario.email
             flash('Login realizado com sucesso.', 'sucesso')
             
             registrar_log(f"Login realizado: usuário={session['usuario_nome']}")
@@ -52,18 +51,21 @@ def criarconta():
         # Esse "formcriarconta.validate_on_submit()" é uma condição de que o formulário criar conta cumpre todas 
         # as exigências no forms.py para esse formulário específico
         if formcriarconta.validate_on_submit():
+            logout_user()
+            session.clear()
+            usuario = Usuario(username=formcriarconta.username.data , email=formcriarconta.email.data , senha=senha )
+            session['usuario_id'] = usuario.id
+            session['usuario_nome'] = usuario.username
+            session['usuario_email'] = usuario.email
+            session.permanent = False
             # Essa variavel senha recebe um hash seguro. Garante que a senha não fique exposta
             senha = bcrypt.generate_password_hash(formcriarconta.senha.data)
             # Se cumprir as exigências, cria uma variável usuário que armazena o objeto 'Usuario' que recebe username, 
             # email e senha de acordo com o formulário "formcriarconta"
-            usuario = Usuario(username=formcriarconta.username.data , email=formcriarconta.email.data , senha=senha )
             #Esse add e o commit salva a variavel usuario em um banco de dados
             database.session.add(usuario)
             database.session.commit()
             
-            session['usuario_id'] = usuario.id
-            session['usuario_nome'] = usuario.username
-            session.permanent = True
             #Esse return redirect redireciona a página para a função 'perfil', com a variavel 'usuario' de tal 
             #função recebendo o dado username da classe Usuario
             registrar_log(f"Cadastro realizado: usuário={session['usuario_nome']}")
@@ -71,7 +73,6 @@ def criarconta():
     return render_template('criarconta.html', form = formcriarconta)
 
 @auth_bp.route('/logout')
-@login_required
 def logout():
     session.clear()
     return redirect(url_for('auth.telalogin'))

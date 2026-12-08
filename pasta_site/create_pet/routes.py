@@ -2,19 +2,16 @@ from ..forms import FormAnimal
 from . import create_pet_bp
 from ..utils import upload_img, registrar_log
 from flask import request, redirect, flash, url_for, render_template, session
-from flask_login import login_required, current_user
 import csv
 import uuid
 
 
 #Esse "@"login_required" significa que a função categoria só pode ser acessada se o login for realizado
 @create_pet_bp.route('/categoria',methods=['GET','POST'])
-@login_required
 def categoria(): 
     return render_template('categoria.html')
 
 @create_pet_bp.route('/adicionar', methods=['GET','POST'])
-@login_required
 def adicionar():
     form_animal= FormAnimal()
     if request.method == "GET":
@@ -43,7 +40,7 @@ def adicionar():
         pet_id = str(uuid.uuid4()) #Usa o UUID que gera um ID único para cada pet 
         imagens_pet = upload_img(pet_id)
         mensagem_pet = form_animal.mensagem.data
-        user_id = current_user.id
+        user_id = session['usuario_id']
         ativo = 1
         
         with open("data/pets.csv","a",newline = "",encoding="utf-8") as arquivo:

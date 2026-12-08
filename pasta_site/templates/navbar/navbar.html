@@ -10,7 +10,7 @@
     </ul>
 
     <ul class="navbar_usuario">
-        {% if current_user.is_authenticated %}
+        {% if session.get('usuario_id') %}
             <li><a href="{{ url_for('user_account.perfil') }}">Perfil</a></li>
             <li><a class="btn_destaque" href="{{ url_for('create_pet.categoria') }}">+ Adicionar animal</a></li>
             <li><a class="btn_sair" href="{{ url_for('auth.logout') }}">Deslogar</a></li>

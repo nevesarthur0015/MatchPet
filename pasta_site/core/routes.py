@@ -1,7 +1,6 @@
 from . import core_bp
 from flask import render_template,request
 from ..utils import ler_csv, dicionario_img
-from flask_login import current_user
 from ..models import Usuario
 
 @core_bp.route('/')
