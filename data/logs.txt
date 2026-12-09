@@ -20,3 +20,20 @@
 [08/12/2026 17:26:39] Doação adicionada: usuário=mds | pet=Aizen Sousuke
 [08/12/2026 20:31:41] Cadastro realizado: usuário=Arthur
 [08/12/2026 20:32:36] Login realizado: usuário=Arthur
+[08/12/2026 20:55:27] Login realizado: usuário=Arthur
+[08/12/2026 21:07:44] Doação adicionada: usuário=Arthur | pet=Bil
+[08/12/2026 21:08:20] Edição realizada: usuário=Arthur | Pet=70980efc-83ae-4a39-948b-d29674ca4615
+[08/12/2026 21:08:38] Edição realizada: usuário=Arthur | Pet=70980efc-83ae-4a39-948b-d29674ca4615
+[08/12/2026 21:08:53] Inativação realizada: usuário=Arthur | Pet=70980efc-83ae-4a39-948b-d29674ca4615
+[08/12/2026 21:11:10] Login realizado: usuário=Arthur
+[08/12/2026 21:42:07] Login realizado: usuário=Arthur
+[08/12/2026 21:42:58] Login realizado: usuário=Arthur
+[08/12/2026 21:46:41] Login realizado: usuário=Arthur
+[08/12/2026 21:47:10] Doação adicionada: usuário=Arthur | pet=oioie
+[08/12/2026 21:50:08] Doação adicionada: usuário=Arthur | pet=aaaaa
+[08/12/2026 22:02:19] Login realizado: usuário=Arthur
+[08/12/2026 22:13:29] Login realizado: usuário=Arthur
+[08/12/2026 22:13:43] Inativação realizada: usuário=Arthur | Pet=4a21f538-45b7-47ab-be5e-fce7691e823d
+[08/12/2026 22:15:10] Login realizado: usuário=Arthur
+[08/12/2026 22:19:37] Login realizado: usuário=Arthur
+[08/12/2026 22:20:38] Doação adicionada: usuário=Arthur | pet=bbbbbbb
