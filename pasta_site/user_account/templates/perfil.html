@@ -3,12 +3,11 @@
 
 {% block conteudo %}
 <div style="width:100%; display: flex; flex-direction: column; align-items: center;">
-    <div class="titulo_main">
+    <header class="titulo_main">
         <h1>Olá, {{ username }}!</h1>
-    </div>
+    </header>
 
-    <!-- Barra superior com dados do usuário e botão de voltar (somente front-end) -->
-    <div class="perfil_container">
+    <section class="perfil_container" aria-label="Dados do usuário">
         <div class="perfil_info">
             <div class="perfil_dado">
                 <span class="perfil_label">Usuário:</span>
@@ -18,19 +17,19 @@
                 <span class="perfil_label">E-mail:</span>
                 <span class="perfil_valor">{{ user_email }}</span>
             </div>
-            <a href="#" class="btn_voltar_home">Voltar para a homepage</a>
+            <a href="{{ url_for('core.homepage_cachorro') }}" class="btn_voltar_home">Voltar para a homepage</a>
         </div>
-    </div>
+    </section>
 
-    <section class="section_animal">
-        <h2>Meus animais para adoção</h2>
-        <div class="div_cachorro_filhote">
+    <section class="section_animal" aria-labelledby="titulo-meus-animais">
+        <h2 id="titulo-meus-animais">Meus animais para adoção</h2>
+        <div class="div_animal">
 
             {% if pets_doados == [] %}
                 <p class="sem_animais_msg">Você ainda não doou nenhum pet!</p>
             {% else %}
                 {% for animal in pets_doados %}
-                    <div class="animal">
+                    <article class="animal">
 
                         {% for pet in pet_imagens %}
                             {% if animal['id_pet'] == pet.id %}
@@ -39,14 +38,16 @@
                         {% endfor %}
 
                         <table class="tabela_animal">
-                            <tr>
-                                <td><strong>Nome:</strong></td>
-                                <td>{{ animal['nome'] }}</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Raça:</strong></td>
-                                <td>{{ animal['raca'] }}</td>
-                            </tr>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Nome:</th>
+                                    <td>{{ animal['nome'] }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Raça:</th>
+                                    <td>{{ animal['raca'] }}</td>
+                                </tr>
+                            </tbody>
                         </table>
 
                         <div class="card_acoes">
@@ -75,7 +76,7 @@
                             </div>
                         </dialog>
 
-                    </div>
+                    </article>
                 {% endfor %}
             {% endif %}
 

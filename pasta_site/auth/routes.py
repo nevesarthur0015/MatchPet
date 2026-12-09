@@ -2,7 +2,6 @@ from . import auth_bp
 from ..models import Usuario
 from .forms import FormCriarConta, FormLogin
 from flask import redirect, url_for, render_template, flash, session
-from flask_login import login_required, logout_user
 from ..extensions import bcrypt, database
 from ..utils import registrar_log
 
@@ -19,12 +18,12 @@ def telalogin():
         
         # Se não achar um usuário, dispara um flash com a mensagem "usuário não cadastrado" e a categoria é "erro"
         if not usuario:
-            flash("Usuário não cadastrado", 'erro')
+            flash("Não foi possível realizar o login. Tente novamente.", 'erro')
             
         # Se achar o usuário mas senha digitada no 'formlogin.senha.data' não for igual a senha do usuario 'usuario.senha', 
         # dispara um flash com a mensagem 'Senha incorreta. Tente novamente' e a categoria é 'erro'
         elif not bcrypt.check_password_hash(usuario.senha, formlogin.senha.data):
-            flash("Senha incorreta. Tente novamente", 'erro')
+            flash("Não foi possível realizar o login. Tente novamente.", 'erro')
             
         #Esse "if usuario" é se tiver achado e esse outro que tem bcrypt compara a senha do usuario "usuario.senha" 
         # com o senha digitada "formlogin.senha.data"

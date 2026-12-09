@@ -1,17 +1,15 @@
 {% extends "base.html" %}
-{% block title %} Adicionar Gatos - MatchPet{% endblock %}
+{% block title %} Adicionar Gatos - MatchPet {% endblock %}
 
 {% block conteudo %}
 <div class="body_criar_conta">
-    <div class="criar_conta_1">
+    <section class="criar_conta_1" aria-labelledby="titulo-form">
 
-        <form class="form_adicionar" method="POST" enctype="multipart/form-data">
-            <!-- Esse 'form.csrf_token' serve para proteger o site contra ataques de falsificação de formulário -->
+        <form class="form_adicionar" method="POST" enctype="multipart/form-data" aria-labelledby="titulo-form">
             {{ form.csrf_token }}
             {{ form.tipo }}
-            <!-- O form tipo adicionou o campo oculto no form mandando o tipo do animal [gato/cachorro/outros] -->
             
-            <h2 class="titulo-login">Adicionar Gato</h2>
+            <h1 id="titulo-form" class="titulo-login">Adicionar Gato</h1>
             
             <div class="criar_conta_div_form">
                 {{ form.nome.label(class='label_criar_conta') }}
@@ -75,11 +73,11 @@
             Voltar para a homepage
         </a>
 
-    </div>
+    </section>
 
-    <div class="criar_conta_2">
+    <aside class="criar_conta_2" aria-label="Marca MatchPet">
         <img class="logo_cadastro" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
-    </div>
+    </aside>
 
 </div>
 {% endblock %}

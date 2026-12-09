@@ -8,7 +8,7 @@
 </head>
 <body class="body_criar_conta">
 
-    <div class="criar_conta_1">
+    <main class="criar_conta_1">
         <div class="flash_cadastro">
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
@@ -59,11 +59,11 @@
         <a class="criar_conta btn_ja_tem_conta" href="{{ url_for('auth.telalogin') }}">
             Já tem uma conta? Faça login clicando aqui
         </a>
-    </div>
+    </main>
 
-    <div class="criar_conta_2">
+    <aside class="criar_conta_2">
         <img class="logo_cadastro" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
-    </div>
+    </aside>
 
 </body>
 </html>

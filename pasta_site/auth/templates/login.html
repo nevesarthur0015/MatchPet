@@ -22,7 +22,7 @@
     
     <img class="logo_login" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
 
-    <form class="form_login_container" method="POST">
+    <form class="form_login_container" method="POST" aria-labelledby="titulo-login">
         <!-- Esse 'form.csrf_token' serve para proteger o site contra ataques de falsificação de formulário -->
         {{ form.csrf_token }}
         <h2 class="titulo-login">Página de Login</h2>
