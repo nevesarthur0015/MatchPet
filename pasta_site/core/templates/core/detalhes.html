@@ -47,7 +47,7 @@
     </section>
         
 
-    {% if not current_user.is_authenticated %}
+    {% if not session.get('usuario_id') %}
         <button type="button" class="email" onclick="document.getElementById('login_popup').showModal()">
             Enviar e-mail para doador
         </button>

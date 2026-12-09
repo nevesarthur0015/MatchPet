@@ -16,7 +16,7 @@ def disparar_email():
     id_pet = request.form.get("id_pet")
     #puxa o id pet do campo hidden do form do botão
     if not id_pet:
-        flash("ID do pet não encontrado","danger")
+        flash("ID do pet não encontrado","erro")
         return redirect(url_for("core.homepage_cachorro"))
 
     for animal in ler_csv("data/pets.csv"):
@@ -42,11 +42,11 @@ def disparar_email():
                 #chama func de mandar email
                 print("ENVIO SMTP CONCLUIDO")
             except Exception as erro:
-                flash(f"Não foi possível enviar o e-mail{erro}", "danger")
+                flash(f"Não foi possível enviar o e-mail{erro}", "erro")
             else:
                 flash("E-mail enviado com sucesso!", "success")
                 registrar_log(f"Email enviado: usuário={session['usuario_nome']} --> email={email_doador}")
             return redirect(url_for("core.homepage_cachorro"))    
     else:
-        flash("Animal não encontrado", "danger")
+        flash("Animal não encontrado", "erro")
         return redirect(url_for("core.homepage_cachorro"))  

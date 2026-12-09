@@ -31,9 +31,18 @@ def editar(id_pet):
     pets = ler_csv("data/pets.csv")
     pet = next((pet for pet in pets if pet['id_pet'] == id_pet), None)
     if pet == None:
-        return "Animal não encontrado!"
+        flash('Animal não encontrado.', 'erro')
+        return(url_for("user_account.perfil"))
     form_animal = FormAnimal()
-        
+    
+    if pet['tipo'] == 'cachorro':
+        RACAS = ['SRD', 'Labrador', 'Golden Retriever', 'Poodle', 'Shih Tzu', 'Pinscher', 'Pastor Alemão',
+                 'Bulldog', 'Pitbull', 'Beagle', 'Yorkshire', 'Dachshund', 'Husky Siberiano', 'Outra']
+    elif pet['tipo'] == 'gato':
+        RACAS = ['SRD', 'Siamês', 'Persa', 'Angorá', 'Maine Coon', 'Ragdoll', 'Sphynx', 'Bengal', 'British Shorthair', 
+                 'American Shorthair', 'Himalaio', 'Azul Russo', 'Pelo Curto Brasileiro', 'Outra']
+    elif pet['tipo'] == 'outros':
+        RACAS = ['Aves', 'Roedores', 'Coelhos']
     
     if form_animal.validate_on_submit():
         encontrado = False
@@ -49,14 +58,15 @@ def editar(id_pet):
         encontrado = True
     
         if not encontrado:
-            return "Animal não encontrado!"
+            flash('Animal não encontrado.', 'erro')
+            return(url_for("user_account.perfil"))
         
         salvar_alteracao(pets)
-        flash('Alteração realizada com sucesso!')
+        flash('Alteração realizada com sucesso!', 'sucesso')
         registrar_log(f"Edição realizada: usuário={session['usuario_nome']} | Pet={pet['id_pet']}")
         return redirect(url_for('user_account.perfil'))
     
-    return render_template("editar.html", pet=pet, form=form_animal)
+    return render_template("editar.html", pet=pet, form=form_animal, racas = RACAS)
 
 
 @user_account_bp.route('/inativar/<id_pet>', methods=['GET', 'POST'])
@@ -69,11 +79,12 @@ def inativar(id_pet):
     pets = ler_csv("data/pets.csv")
     pet = [pet for pet in pets if pet['id_pet'] == id_pet]
     if pet == []:
-        return "Animal não encontrado!"
+        flash('Animal não encontrado.', 'erro')
+        return(url_for("user_account.perfil"))
     
     pet[0]['ativo'] = 0
     salvar_alteracao(pets)
-    flash('Inativação realizada com sucesso!')
+    flash('Inativação realizada com sucesso!', 'sucesso')
     registrar_log(f"Inativação realizada: usuário={session['usuario_nome']} | Pet={pet[0]['id_pet']}")
     return redirect(url_for('user_account.perfil'))
     
