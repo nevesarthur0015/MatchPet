@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %} Perfil - {{ username }} {% endblock %}
+
+{% block conteudo %}
+<div style="width:100%; display: flex; flex-direction: column; align-items: center;">
+    <header class="titulo_main">
+        <h1>Olá, {{ username }}!</h1>
+    </header>
+
+    <section class="perfil_container" aria-label="Dados do usuário">
+        <div class="perfil_info">
+            <div class="perfil_dado">
+                <span class="perfil_label">Usuário:</span>
+                <span class="perfil_valor">{{ username }}</span>
+            </div>
+            <div class="perfil_dado">
+                <span class="perfil_label">E-mail:</span>
+                <span class="perfil_valor">{{ user_email }}</span>
+            </div>
+            <a href="{{ url_for('core.homepage_cachorro') }}" class="btn_voltar_home">Voltar para a homepage</a>
+        </div>
+    </section>
+
+    <section class="section_animal" aria-labelledby="titulo-meus-animais">
+        <h2 id="titulo-meus-animais">Meus animais para adoção</h2>
+        <div class="div_animal">
+
+            {% if pets_doados == [] %}
+                <p class="sem_animais_msg">Você ainda não doou nenhum pet!</p>
+            {% else %}
+                {% for animal in pets_doados %}
+                    <article class="animal">
+
+                        {% for pet in pet_imagens %}
+                            {% if animal['id_pet'] == pet.id %}
+                                <img src="{{ url_for('static', filename=pet.foto_principal) }}" alt="Foto de {{ animal['nome'] }}">
+                            {% endif %}
+                        {% endfor %}
+
+                        <table class="tabela_animal">
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Nome:</th>
+                                    <td>{{ animal['nome'] }}</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Raça:</th>
+                                    <td>{{ animal['raca'] }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="card_acoes">
+                            <a class="btn_saber_mais" href="{{ url_for('core.detalhes', id_pet=animal['id_pet']) }}">
+                                Ver detalhes
+                            </a>
+                            <a class="btn_saber_mais btn_editar" href="{{ url_for('user_account.editar', id_pet=animal['id_pet']) }}">
+                                Editar doação
+                            </a>
+                            <button type="button" class="btn_saber_mais btn_inativar" onclick="document.getElementById('modal_inativar_{{ animal['id_pet'] }}').showModal()">
+                                Inativar doação
+                            </button>
+                        </div>
+
+                        <dialog id="modal_inativar_{{ animal['id_pet'] }}" class="modal_confirmacao">
+                            <h3>Tem certeza que deseja inativar a doação de {{ animal['nome'] }}?</h3>
+
+                            <div class="modal_botoes">
+                                <button type="button" class="btn_limpar" onclick="document.getElementById('modal_inativar_{{ animal['id_pet'] }}').close()">
+                                    Cancelar
+                                </button>
+
+                                <form method="POST" action="{{ url_for('user_account.inativar', id_pet=animal['id_pet']) }}">
+                                    <button type="submit" class="btn_inativar_confirmar">Inativar</button>
+                                </form>
+                            </div>
+                        </dialog>
+
+                    </article>
+                {% endfor %}
+            {% endif %}
+
+        </div>
+    </section>
+
+</div>
+{% endblock %}

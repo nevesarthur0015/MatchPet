@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %} Adicionar Cachorro - MatchPet {% endblock %}
+
+{% block conteudo %}
+<div class="body_criar_conta">
+    <section class="criar_conta_1" aria-labelledby="titulo-form">
+
+        <form class="form_adicionar" method="POST" enctype="multipart/form-data" aria-labelledby="titulo-form">
+            {{ form.csrf_token }}
+            {{ form.tipo }}
+            
+            <h1 id="titulo-form" class="titulo-login">Adicionar Cachorro</h1>
+            
+            <div class="criar_conta_div_form">
+                {{ form.nome.label(class='label_criar_conta') }}
+                {{ form.nome(class='input_criar_conta') }}
+            </div>
+            
+            <div class="criar_conta_div_form">
+                {{ form.idade.label(class='label_criar_conta') }}
+                {{ form.idade(class='input_criar_conta') }}
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.sexo.label(class='label_criar_conta') }}
+                <select name="{{ form.sexo.name }}" id="{{ form.sexo.id }}" class="input_criar_conta" required>
+                    <option value="" disabled selected>Selecione o sexo</option>
+                    <option value="Macho">Macho</option>
+                    <option value="Fêmea">Fêmea</option>
+                </select>
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.raca.label(class='label_criar_conta') }}
+                <select name="{{ form.raca.name }}" id="{{ form.raca.id }}" class="input_criar_conta" required>
+                    <option value="" disabled selected>Selecione a raça</option>
+                    <option value="SRD">SRD (Vira-lata)</option>
+                    <option value="Labrador">Labrador</option>
+                    <option value="Golden Retriever">Golden Retriever</option>
+                    <option value="Poodle">Poodle</option>
+                    <option value="Shih Tzu">Shih Tzu</option>
+                    <option value="Pinscher">Pinscher</option>
+                    <option value="Pastor Alemão">Pastor Alemão</option>
+                    <option value="Bulldog">Bulldog</option>
+                    <option value="Pitbull">Pitbull</option>
+                    <option value="Beagle">Beagle</option>
+                    <option value="Yorkshire">Yorkshire</option>
+                    <option value="Dachshund">Dachshund (Salsicha)</option>
+                    <option value="Husky Siberiano">Husky Siberiano</option>
+                    <option value="Outra">Outra</option>
+                </select>
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.foto_principal.label(class='label_criar_conta') }}
+                {{ form.foto_principal(class='input_criar_conta input_arquivo') }}
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.fotos_extras.label(class='label_criar_conta') }}
+                {{ form.fotos_extras(multiple=True, class='input_criar_conta input_arquivo') }}
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.mensagem.label(class='label_criar_conta') }}
+                {{ form.mensagem(class='input_criar_conta', rows='3') }}
+            </div>
+
+            {{ form.botao_confirmacao(class='botao_login') }}
+        </form>
+
+        <nav aria-label="Navegação de retorno">
+            <a class="criar_conta btn_ja_tem_conta" href="{{ url_for('core.homepage_cachorro') }}">
+                Voltar para a homepage
+            </a>
+        </nav>
+
+    </section>
+
+    <aside class="criar_conta_2" aria-label="Marca MatchPet">
+        <img class="logo_cadastro" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
+    </aside>
+
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %} Selecionar Categoria - MatchPet {% endblock %}
+
+{% block conteudo %}
+<div class="body_categoria">
+
+    <img class="logo_login" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
+
+    <section class="categoria_div">
+        <h1 class="titulo_categoria">Selecione a categoria de animal que você deseja adicionar</h1>
+        
+        <ul class="categoria_lista">
+            <li><a class="adicionar_select" href="{{ url_for('create_pet.adicionar', tipo='cachorro') }}">Cachorro</a></li>
+            <li><a class="adicionar_select" href="{{ url_for('create_pet.adicionar', tipo='gato') }}">Gato</a></li>
+            <li><a class="adicionar_select" href="{{ url_for('create_pet.adicionar', tipo='outros') }}">Outros</a></li>
+        </ul>
+    </section>
+
+    <a class="criar_conta" href="{{ url_for('core.homepage_cachorro') }}">Voltar para a homepage</a>
+
+</div>
+{% endblock %}

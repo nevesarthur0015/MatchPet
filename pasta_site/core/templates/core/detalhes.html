@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %} {{ dados_animal[0]['nome'] }}{% endblock %}
+    
+{% block conteudo %}
+<div class="pag_animal">
+    <section class="pag_animal1">
+        <div class="pag_animal1_1">
+            {%for pet in pet_imagens %}
+                <img src="{{ url_for('static', filename=pet.foto_principal) }}">
+            {% endfor %}
+        </div>
+
+        <div class="pag_animal1_2">
+            <table border="1rem">
+                <tr>
+                    <td scope="row">Nome:</td>
+                    <td>
+                        {{ dados_animal[0]['nome'] }}
+                    </td>
+                </tr>
+                <tr>
+                    <td scope="row">Raça:</td>
+                    <td>
+                        {{ dados_animal[0]['raca'] }}
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td scope="row">Sexo:</td>
+                    <td>
+                        {{ dados_animal[0]['sexo']}}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td scope="row">Idade:</td>
+                    <td>
+                        {{ dados_animal[0]['idade']}}
+                    </td>
+                </tr>
+                <tr>
+                    <td scope="row">Contato:</td> <!-- TODO -->
+                    <td> {{contato}} </td>
+                </tr>
+            </table>
+        </div>  
+    </section>
+        
+
+    {% if not session.get('usuario_id') %}
+        <button type="button" class="email" onclick="document.getElementById('login_popup').showModal()">
+            Enviar e-mail para doador
+        </button>
+
+        <dialog id="login_popup" class="modal_confirmacao">
+            <h3>Para enviar mensagens, é necessário <a href="{{ url_for('auth.telalogin') }}">realizar login</a>.</h3>
+            <div class="modal_botoes">
+                <button type="button" class="btn_limpar" onclick="document.getElementById('login_popup').close()">
+                    Fechar
+                </button>
+            </div>
+        </dialog>
+    {% else %}
+        <form action="{{ url_for('send_email.disparar_email') }}" method="POST" style="display: flex; justify-content: center; width: 100%;">
+            <input type="hidden" name="id_pet" value="{{ dados_animal[0]['id_pet'] }}">
+            <button class="email" type="submit">
+                Enviar e-mail para doador
+            </button>
+        </form>
+    {% endif %}
+
+    <div class="pag_animal2">
+        <h2>Mensagem do doador</h2>
+        <p>
+            {{ dados_animal[0]['mensagem'] }}
+        </p>
+    </div>
+
+    <section class="pag_animal3">
+        <h2>Fotos extras</h2>
+        <div class="pag_animal3_1">
+            {%for pet in pet_imagens %}
+
+                {% for imagem in pet.fotos_extras %}
+                    <img src="{{ url_for('static', filename=imagem) }}">
+                {% endfor %}
+
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+{% endblock %}

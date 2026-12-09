@@ -1,0 +1,30 @@
+[07/12/2026 17:40:08] Cadastro realizado: usuário=ubebe007
+[07/12/2026 17:40:36] Doação adicionada: usuário=ubebe007 | pet=testelog
+[07/12/2026 17:41:05] Edição realizada: usuário=ubebe007 | Pet=8f7aa1e1-99f7-4299-a255-8bd95b6cdfc0
+[07/12/2026 17:58:37] Doação adicionada: usuário=ubebe007 | pet=Suguru Geto
+[07/12/2026 17:59:14] Inativação realizada: usuário=ubebe007 | Pet=b3ca9898-9c28-4355-8b0a-586719f9d303
+[07/12/2026 18:00:09] Login realizado: usuário=teste_perfil
+[08/12/2026 15:37:15] Login realizado: usuário=teste_perfil
+[08/12/2026 15:38:48] Cadastro realizado: usuário=mds
+[08/12/2026 15:39:21] Login realizado: usuário=mds
+[08/12/2026 15:43:40] Login realizado: usuário=mds
+[08/12/2026 16:14:00] Login realizado: usuário=mds
+[08/12/2026 16:15:47] Login realizado: usuário=teste_perfil
+[08/12/2026 16:16:43] Login realizado: usuário=teste_perfil
+[08/12/2026 16:20:12] Login realizado: usuário=teste_perfil
+[08/12/2026 16:24:31] Login realizado: usuário=teste_perfil
+[08/12/2026 16:30:04] Login realizado: usuário=teste_perfil
+[08/12/2026 16:57:57] Login realizado: usuário=teste_perfil
+[08/12/2026 16:59:27] Doação adicionada: usuário=teste_perfil | pet=Tarcísio Almeida
+[08/12/2026 17:00:02] Login realizado: usuário=mds
+[08/12/2026 17:26:39] Doação adicionada: usuário=mds | pet=Aizen Sousuke
+[09/12/2026 09:53:08] Login realizado: usuário=teste_perfil
+[09/12/2026 09:54:33] Inativação realizada: usuário=teste_perfil | Pet=995987dc-c58d-49a6-b165-28b25d5ca7d8
+[09/12/2026 10:15:45] Login realizado: usuário=teste_perfil
+[09/12/2026 11:26:03] Cadastro realizado: usuário=ubebe777
+[09/12/2026 11:26:19] Login realizado: usuário=ubebe777
+[09/12/2026 11:26:44] Doação adicionada: usuário=ubebe777 | pet=testeemail13
+[09/12/2026 11:26:58] Login realizado: usuário=teste_perfil
+[09/12/2026 11:27:07] Email enviado: usuário=teste_perfil --> email=halleydinizjpa@gmail.com
+[09/12/2026 11:28:59] Cadastro realizado: usuário=sadasdad
+[09/12/2026 11:32:30] Cadastro realizado: usuário=aawdad

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %} Adicionar Outros Animais - MatchPet {% endblock %}
+
+{% block conteudo %}
+<div class="body_criar_conta">
+    <section class="criar_conta_1" aria-labelledby="titulo-form">
+
+        <form class="form_adicionar" method="POST" enctype="multipart/form-data" aria-labelledby="titulo-form">
+            {{ form.csrf_token }}
+            {{ form.tipo }}
+            
+            <h1 id="titulo-form" class="titulo-login">Adicionar Outros Animais</h1>
+            
+            <div class="criar_conta_div_form">
+                {{ form.nome.label(class='label_criar_conta') }}
+                {{ form.nome(class='input_criar_conta') }}
+            </div>
+            
+            <div class="criar_conta_div_form">
+                {{ form.idade.label(class='label_criar_conta') }}
+                {{ form.idade(class='input_criar_conta') }}
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.sexo.label(class='label_criar_conta') }}
+                <select name="{{ form.sexo.name }}" id="{{ form.sexo.id }}" class="input_criar_conta" required>
+                    <option value="" disabled selected>Selecione o sexo</option>
+                    <option value="Macho">Macho</option>
+                    <option value="Fêmea">Fêmea</option>
+                </select>
+            </div>
+
+            <div class="criar_conta_div_form">
+                <label for="{{ form.raca.id }}" class="label_criar_conta">Espécie / Categoria</label>
+                <select name="{{ form.raca.name }}" id="{{ form.raca.id }}" class="input_criar_conta" required>
+                    <option value="" disabled selected>Selecione a categoria</option>
+                    <option value="Aves">Aves</option>
+                    <option value="Roedores">Roedores</option>
+                    <option value="Coelhos">Coelhos</option>
+                </select>
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.foto_principal.label(class='label_criar_conta') }}
+                {{ form.foto_principal(class='input_criar_conta input_arquivo') }}
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.fotos_extras.label(class='label_criar_conta') }}
+                {{ form.fotos_extras(multiple=True, class='input_criar_conta input_arquivo') }}
+            </div>
+
+            <div class="criar_conta_div_form">
+                {{ form.mensagem.label(class='label_criar_conta') }}
+                {{ form.mensagem(class='input_criar_conta', rows='3') }}
+            </div>
+
+            {{ form.botao_confirmacao(class='botao_login') }}
+        </form>
+
+        <a class="criar_conta btn_ja_tem_conta" href="{{ url_for('core.homepage_outros') }}">
+            Voltar para a homepage
+        </a>
+
+    </section>
+
+    <aside class="criar_conta_2" aria-label="Marca MatchPet">
+        <img class="logo_cadastro" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
+    </aside>
+
+</div>
+{% endblock %}
