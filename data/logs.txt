@@ -28,3 +28,16 @@
 [09/12/2026 11:27:07] Email enviado: usuário=teste_perfil --> email=halleydinizjpa@gmail.com
 [09/12/2026 11:28:59] Cadastro realizado: usuário=sadasdad
 [09/12/2026 11:32:30] Cadastro realizado: usuário=aawdad
+[09/12/2026 15:38:49] Cadastro realizado: usuário=Arthur
+[09/12/2026 16:08:53] Login realizado: usuário=Arthur
+[09/12/2026 16:13:18] Login realizado: usuário=Arthur
+[09/12/2026 16:13:30] Email enviado: usuário=Arthur --> email=ubeb@gmail.com
+[09/12/2026 16:15:23] Login realizado: usuário=arthur
+[09/12/2026 16:15:32] Email enviado: usuário=arthur --> email=ubeb@gmail.com
+[09/12/2026 16:16:00] Doação adicionada: usuário=arthur | pet=Milky
+[09/12/2026 16:16:17] Email enviado: usuário=arthur --> email=arthurgoncalvesneves97@gmail.com
+[09/12/2026 16:16:38] Login realizado: usuário=Arthur
+[09/12/2026 16:16:51] Email enviado: usuário=Arthur --> email=arthurgoncalvesneves97@gmail.com
+[09/12/2026 16:23:27] Login realizado: usuário=teste_perfil
+[09/12/2026 22:21:54] Login realizado: usuário=arthur
+[09/12/2026 22:30:47] Login realizado: usuário=arthur
