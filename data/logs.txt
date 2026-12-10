@@ -41,3 +41,19 @@
 [09/12/2026 16:23:27] Login realizado: usuário=teste_perfil
 [09/12/2026 22:21:54] Login realizado: usuário=arthur
 [09/12/2026 22:30:47] Login realizado: usuário=arthur
+[09/12/2026 22:57:37] Inativação realizada: usuário=teste_perfil | Pet=56259a37-23c8-4077-99d5-4b00dcaa7aa4
+[09/12/2026 23:03:33] Cadastro realizado: usuário=ubebebeebebe
+[09/12/2026 23:21:22] Doação adicionada: usuário=ubebebeebebe | pet=Janete
+[09/12/2026 23:21:39] Doação adicionada: usuário=ubebebeebebe | pet=Pancho
+[09/12/2026 23:23:40] Doação adicionada: usuário=ubebebeebebe | pet=Catarina
+[09/12/2026 23:24:02] Inativação realizada: usuário=ubebebeebebe | Pet=07a85c65-173f-45b5-8fc3-8c0335f1ec6d
+[09/12/2026 23:24:31] Doação adicionada: usuário=ubebebeebebe | pet=Catarina
+[09/12/2026 23:25:11] Doação adicionada: usuário=ubebebeebebe | pet=Café
+[09/12/2026 23:26:28] Doação adicionada: usuário=ubebebeebebe | pet=Leite
+[09/12/2026 23:26:59] Doação adicionada: usuário=ubebebeebebe | pet=Sintam Inveja
+[09/12/2026 23:28:02] Doação adicionada: usuário=ubebebeebebe | pet=Neko Arc
+[09/12/2026 23:28:55] Login realizado: usuário=ubebebeebebe
+[09/12/2026 23:29:00] Inativação realizada: usuário=ubebebeebebe | Pet=f22de128-f9ec-4cb9-a9e8-790531629d6d
+[09/12/2026 23:30:51] Doação adicionada: usuário=ubebebeebebe | pet=Neko Arc
+[09/12/2026 23:31:03] Inativação realizada: usuário=ubebebeebebe | Pet=af3e5804-4a61-4164-a7b6-699c29aa52e8
+[09/12/2026 23:31:25] Doação adicionada: usuário=ubebebeebebe | pet=Neko Arc
