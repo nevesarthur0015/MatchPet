@@ -25,12 +25,23 @@
 
             <div class="criar_conta_div_form">
                 {{ form.sexo.label(class='label_criar_conta') }}
-                {{ form.sexo(class='input_criar_conta', value=pet.sexo) }}
+                <select name="{{ form.sexo.name }}" id="{{ form.sexo.id }}" class="input_criar_conta" required>
+                    <option value="" disabled>Selecione o sexo</option>
+                    <option value="Macho" {% if pet.sexo == "Macho" %} selected {% endif %}>Macho</option>
+                    <option value="Fêmea" {% if pet.sexo == "Fêmea" %} selected {% endif %}>Fêmea</option>
+                </select>
             </div>
 
             <div class="criar_conta_div_form">
                 {{ form.raca.label(class='label_criar_conta') }}
-                {{ form.raca(class='input_criar_conta', value=pet.raca) }}
+                <select name="{{ form.raca.name }}" id="{{ form.raca.id }}" class="input_criar_conta" required>
+                    <option value="" disabled {% if pet.raca == 'cachorro' or pet.raca == 'gato' %} selected {% endif %}>Selecione uma raça</option>
+                    {% for raca in racas %}
+                        <option value="{{ raca }}" {% if pet.raca == raca %} selected {% endif %}>
+                            {{ raca }}
+                        </option>
+                    {% endfor %}
+                </select>
             </div>
 
             <div class="criar_conta_div_form">
@@ -57,56 +68,8 @@
 
     </div>
 
-       <div class="criar_conta_div_form">
-                {{ form.sexo.label(class='label_criar_conta') }}
-                <select name="{{ form.sexo.name }}" id="{{ form.sexo.id }}" class="input_criar_conta" required>
-                    <option value="" disabled>Selecione o sexo</option>
-                    <option value="Macho" {% if pet.sexo == "Macho" %} selected {% endif %}>Macho</option>
-                    <option value="Fêmea" {% if pet.sexo == "Fêmea" %} selected {% endif %}>Fêmea</option>
-                </select>
-            </div>
-
-    <div class="criar_conta_div_form">
-        {{ form.raca.label(class='label_criar_conta') }}
-        <select name="{{ form.raca.name }}" id="{{ form.raca.id }}" class="input_criar_conta" required>
-            <option value="" disabled {% if pet.raca  == 'cachorro' or pet.raca == 'gato' %} selected {% endif %}> Selecione uma raça </option>
-
-            {% for raca in racas %}
-                <option value="{{ raca }}" {% if pet.raca == raca %} selected {% endif %}>
-                    {{ raca }}
-                </option>
-
-            {% endfor %}
-        </select>
+    <div class="criar_conta_2">
+        <img class="logo_cadastro" src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
     </div>
-
-    <div class="criar_conta_div_form">
-    {{form.foto_principal.label(class='label_criar_conta')}}
-    {{form.foto_principal(class='input_criar_conta')}}
-    </div>
-
-    <div class="criar_conta_div_form">
-    {{form.fotos_extras.label(class='label_criar_conta')}}
-    {{form.fotos_extras(multiple=True, class='input_criar_conta')}}
-    </div>
-
-        <div class="criar_conta_div_form">
-    {{form.mensagem.label(class='label_criar_conta')}}
-    {{form.mensagem(class='input_criar_conta', value=pet.mensagem)}}
-    </div>
-
-
-    {{form.botao_confirmacao(class='botao_login')}}
-</form>
-
-
-<a style="margin-top:5vh;"  class='criar_conta' href="{{url_for('user_account.perfil')}}">Voltar para o perfil</a>
-
-</div>
-
-<div class="criar_conta_2">
-    <img src="{{ url_for('static', filename='imagens/01-logo.png') }}" alt="Logo MatchPet">
-</div>
-
 </div>
 {% endblock %}
