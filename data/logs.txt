@@ -57,3 +57,4 @@
 [09/12/2026 23:30:51] Doação adicionada: usuário=ubebebeebebe | pet=Neko Arc
 [09/12/2026 23:31:03] Inativação realizada: usuário=ubebebeebebe | Pet=af3e5804-4a61-4164-a7b6-699c29aa52e8
 [09/12/2026 23:31:25] Doação adicionada: usuário=ubebebeebebe | pet=Neko Arc
+[14/12/2026 16:26:16] Login realizado: usuário=arthur
